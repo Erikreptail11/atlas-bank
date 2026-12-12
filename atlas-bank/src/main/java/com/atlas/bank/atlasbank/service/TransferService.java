@@ -4,17 +4,20 @@ import com.atlas.bank.atlasbank.model.Account;
 import com.atlas.bank.atlasbank.model.Transaction;
 import com.atlas.bank.atlasbank.repository.AccountRepository;
 import com.atlas.bank.atlasbank.repository.TransactionRepository;
+import com.atlas.bank.atlasbank.service.fee.FeeCalculator;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class TransferService {
     private final AccountRepository accountRepository;
     private final TransactionRepository transactionRepository;
+    private final List<FeeCalculator> feeCalculators;
 
     @Transactional
     public Transaction execute(Long fromId, Long toId, BigDecimal amount) {
@@ -40,14 +43,12 @@ public class TransferService {
         }
 
         //calcular comisiones
-        BigDecimal fee;
-        if (!"SAVINGS".equals(from.getStatus())) {
-            fee = amount.multiply(new BigDecimal("0.01"));
-        } else if ("CHEKING".equals(from.getType())) {
-            fee = amount.multiply(new BigDecimal("0.015"));
-        } else {
-            fee = BigDecimal.ZERO;
-        }
+        BigDecimal fee = feeCalculators.stream()
+                .filter(fc -> fc.supports(from.getType()))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("No hay calculador para el tipo " + from.getType()))
+                .calucalte(amount);
+
 
         //Actualización de saldos
         from.setBalance(from.getBalance().subtract(amount).subtract(fee));
