@@ -2,9 +2,7 @@ package com.atlas.bank.atlasbank.controller;
 
 import com.atlas.bank.atlasbank.model.Account;
 import com.atlas.bank.atlasbank.model.Transaction;
-import com.atlas.bank.atlasbank.service.AccountService;
-import com.atlas.bank.atlasbank.service.TransactionQueryService;
-import com.atlas.bank.atlasbank.service.TransferService;
+import com.atlas.bank.atlasbank.service.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,9 +15,9 @@ import java.util.List;
 @RequestMapping("/api/accounts")
 @RequiredArgsConstructor
 public class AccountController {
-    private final AccountService accountService;
-    private final TransferService transferService;
-    private final TransactionQueryService transactionQueryService;
+    private final IAccountService accountService;
+    private final ITransferService transferService;
+    private final ITransactionQueryService transactionQueryService;
 
     @PostMapping
     public ResponseEntity<Account> create(@RequestBody Account account) {
