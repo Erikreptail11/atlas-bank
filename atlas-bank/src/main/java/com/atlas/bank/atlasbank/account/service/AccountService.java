@@ -1,12 +1,10 @@
-package com.atlas.bank.atlasbank.service;
+package com.atlas.bank.atlasbank.account.service;
 
-import com.atlas.bank.atlasbank.model.Account;
-import com.atlas.bank.atlasbank.repository.AccountRepository;
-import com.atlas.bank.atlasbank.repository.TransactionRepository;
+import com.atlas.bank.atlasbank.account.model.Account;
+import com.atlas.bank.atlasbank.account.repository.AccountRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 @Service

@@ -1,10 +1,10 @@
-package com.atlas.bank.atlasbank.service;
+package com.atlas.bank.atlasbank.transaction.service;
 
-import com.atlas.bank.atlasbank.model.Account;
-import com.atlas.bank.atlasbank.model.Transaction;
-import com.atlas.bank.atlasbank.repository.AccountRepository;
-import com.atlas.bank.atlasbank.repository.TransactionRepository;
-import com.atlas.bank.atlasbank.service.fee.FeeCalculator;
+import com.atlas.bank.atlasbank.account.model.Account;
+import com.atlas.bank.atlasbank.transaction.model.Transaction;
+import com.atlas.bank.atlasbank.account.repository.AccountRepository;
+import com.atlas.bank.atlasbank.transaction.repository.TransactionRepository;
+import com.atlas.bank.atlasbank.transaction.service.fee.FeeCalculator;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

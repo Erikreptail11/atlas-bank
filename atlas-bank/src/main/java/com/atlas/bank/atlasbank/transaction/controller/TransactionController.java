@@ -1,10 +1,9 @@
-package com.atlas.bank.atlasbank.controller;
+package com.atlas.bank.atlasbank.transaction.controller;
 
-import com.atlas.bank.atlasbank.model.Account;
-import com.atlas.bank.atlasbank.model.Transaction;
-import com.atlas.bank.atlasbank.service.*;
+import com.atlas.bank.atlasbank.transaction.model.Transaction;
+import com.atlas.bank.atlasbank.transaction.service.ITransactionQueryService;
+import com.atlas.bank.atlasbank.transaction.service.ITransferService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,27 +11,12 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/accounts")
+@RequestMapping("/api/v1/transactions")
 @RequiredArgsConstructor
-public class AccountController {
-    private final IAccountService accountService;
+public class TransactionController {
+
     private final ITransferService transferService;
     private final ITransactionQueryService transactionQueryService;
-
-    @PostMapping
-    public ResponseEntity<Account> create(@RequestBody Account account) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(accountService.create(account));
-    }
-
-    @GetMapping
-    public ResponseEntity<List<Account>> findAll() {
-        return ResponseEntity.ok(accountService.findAll());
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<Account> findById(@PathVariable Long id) {
-        return ResponseEntity.ok(accountService.findById(id));
-    }
 
     @PostMapping("/transfer")
     public ResponseEntity<Transaction> transfer(@RequestParam Long fromId,
@@ -46,5 +30,4 @@ public class AccountController {
     public ResponseEntity<List<Transaction>> getTransactions(@PathVariable Long id) {
         return ResponseEntity.ok(transactionQueryService.getAccountId(id));
     }
-
 }

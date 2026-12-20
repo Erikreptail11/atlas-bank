@@ -1,4 +1,4 @@
-package com.atlas.bank.atlasbank.service.fee;
+package com.atlas.bank.atlasbank.transaction.service.fee;
 
 import org.springframework.stereotype.Component;
 

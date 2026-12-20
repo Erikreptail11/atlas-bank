@@ -1,7 +1,7 @@
-package com.atlas.bank.atlasbank.service;
+package com.atlas.bank.atlasbank.transaction.service;
 
-import com.atlas.bank.atlasbank.model.Transaction;
-import com.atlas.bank.atlasbank.repository.TransactionRepository;
+import com.atlas.bank.atlasbank.transaction.model.Transaction;
+import com.atlas.bank.atlasbank.transaction.repository.TransactionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

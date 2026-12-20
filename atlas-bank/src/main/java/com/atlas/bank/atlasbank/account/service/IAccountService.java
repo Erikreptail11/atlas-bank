@@ -1,6 +1,6 @@
-package com.atlas.bank.atlasbank.service;
+package com.atlas.bank.atlasbank.account.service;
 
-import com.atlas.bank.atlasbank.model.Account;
+import com.atlas.bank.atlasbank.account.model.Account;
 
 import java.util.List;
 

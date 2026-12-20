@@ -1,6 +1,6 @@
-package com.atlas.bank.atlasbank.repository;
+package com.atlas.bank.atlasbank.account.repository;
 
-import com.atlas.bank.atlasbank.model.Account;
+import com.atlas.bank.atlasbank.account.model.Account;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface AccountRepository extends JpaRepository<Account, Long> {

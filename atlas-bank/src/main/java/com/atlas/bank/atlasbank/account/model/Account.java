@@ -1,4 +1,4 @@
-package com.atlas.bank.atlasbank.model;
+package com.atlas.bank.atlasbank.account.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

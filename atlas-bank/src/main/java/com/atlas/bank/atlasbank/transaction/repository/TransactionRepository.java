@@ -1,6 +1,6 @@
-package com.atlas.bank.atlasbank.repository;
+package com.atlas.bank.atlasbank.transaction.repository;
 
-import com.atlas.bank.atlasbank.model.Transaction;
+import com.atlas.bank.atlasbank.transaction.model.Transaction;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
